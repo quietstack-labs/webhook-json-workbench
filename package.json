@@ -1,0 +1,7 @@
+{
+  "name": "webhook-json-workbench",
+  "version": "1.0.0",
+  "description": "Client-side webhook signature verifier (Stripe, GitHub, Shopify, Svix) + JSON Schema/TypeScript/mock/snippet generator.",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/lib.test.js" }
+}

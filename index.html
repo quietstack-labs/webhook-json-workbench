@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook & JSON Workbench — verify signatures, infer schema, mock payloads</title>
+<meta name="description" content="Free client-side webhook signature verifier (Stripe, GitHub, Shopify, Svix) plus JSON Schema, TypeScript types, mock payloads and cURL/fetch/Python snippets. Nothing leaves your browser.">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--text:#e6e8ec;--muted:#9aa3b2;--acc:#5b8cff;--ok:#2ecc71;--bad:#ff5c5c}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--panel:#fff;--line:#dde1e7;--text:#16181d;--muted:#5b6472;--acc:#2f6bff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header,main,footer{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.1rem;margin:0 0 8px}
+.sub{color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.tabs button.on{border-color:var(--acc);color:var(--acc)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+textarea,input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px/1.4 ui-monospace,Consolas,monospace}
+textarea{min-height:180px;resize:vertical}label{display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:380px;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;margin-top:10px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.cta{border:2px solid var(--acc)}.price{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:760px){.price{grid-template-columns:1fr}}
+.tier{border:1px solid var(--line);border-radius:10px;padding:12px}.tier b{font-size:1.4rem}
+code.w{word-break:break-all}a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Webhook & JSON Workbench</h1>
+  <p class="sub">Verify Stripe / GitHub / Shopify / Svix webhook signatures, infer JSON Schema & TypeScript types, generate mock payloads and request snippets. 100% client-side — secrets never leave your browser.</p>
+  <nav class="tabs" id="tabs">
+    <button data-t="sig" class="on">Signature verifier</button>
+    <button data-t="schema">Schema & types</button>
+    <button data-t="mock">Mock payloads</button>
+    <button data-t="snip">Request snippets</button>
+  </nav>
+</header>
+<main>
+  <section class="panel" data-p="sig">
+    <h2>Webhook signature verifier</h2>
+    <div class="grid">
+      <div>
+        <label>Provider</label><select id="sig-prov"></select>
+        <label>Signing secret</label><input id="sig-secret" value="whsec_test">
+        <label>Signature header value</label><input id="sig-header" placeholder="sha256=… / t=…,v1=… / base64 / v1,…">
+        <div id="sig-extra"><label>Timestamp (Stripe/Svix)</label><input id="sig-ts"><label>Message id (Svix)</label><input id="sig-id" value="msg_1"></div>
+      </div>
+      <div><label>Raw request body (exact bytes)</label><textarea id="sig-body">{"id":"evt_1","type":"invoice.paid","data":{"amount":1299}}</textarea></div>
+    </div>
+    <button class="btn" id="sig-verify">Verify</button> <button class="btn" id="sig-sign">Compute expected signature</button>
+    <pre id="sig-out">Paste a header and click Verify.</pre>
+  </section>
+  <section class="panel" data-p="schema" hidden>
+    <h2>JSON → JSON Schema + TypeScript</h2>
+    <label>Sample JSON</label><textarea id="sc-in">{"id":"evt_1","created":"2026-11-27T10:00:00Z","amount":1299,"email":"buyer@example.com","items":[{"sku":"A","qty":1}]}</textarea>
+    <label>Root type name</label><input id="sc-name" value="WebhookEvent">
+    <button class="btn" id="sc-go">Generate</button>
+    <div class="grid"><pre id="sc-schema"></pre><pre id="sc-ts"></pre></div>
+  </section>
+  <section class="panel" data-p="mock" hidden>
+    <h2>Mock payload generator & validator</h2>
+    <p class="sub">Uses the schema from the previous tab (or infers it from the sample there).</p>
+    <label>Seed</label><input id="mk-seed" type="number" value="42">
+    <button class="btn" id="mk-go">Generate mock</button> <button class="btn" id="mk-val">Validate JSON below against schema</button>
+    <textarea id="mk-out"></textarea><pre id="mk-res"></pre>
+  </section>
+  <section class="panel" data-p="snip" hidden>
+    <h2>Request snippets (cURL / fetch / Python)</h2>
+    <div class="grid"><div><label>URL</label><input id="sn-url" value="http://localhost:3000/webhooks/stripe"></div><div><label>Method</label><select id="sn-method"><option>POST</option><option>PUT</option><option>PATCH</option><option>GET</option><option>DELETE</option></select></div></div>
+    <label>Headers (one per line, Key: Value)</label><textarea id="sn-h" style="min-height:70px">Content-Type: application/json</textarea>
+    <label>Body</label><textarea id="sn-body" style="min-height:90px">{"ping":true}</textarea>
+    <button class="btn" id="sn-go">Generate</button>
+    <pre id="sn-out"></pre>
+  </section>
+
+  <section class="panel cta" id="service">
+    <h2>Webhooks still failing in production? Get it fixed, done-for-you.</h2>
+    <p>I debug and ship webhook & API integrations (Stripe, Shopify, GitHub, Gumroad, Svix, Zapier/Make, n8n) — signature verification, retries/idempotency, payload mapping, typed SDK clients, and mock servers for tests.</p>
+    <div class="price">
+      <div class="tier"><b>$99</b><br>Webhook Fix Sprint<br><span class="sub">1 endpoint diagnosed & fixed (signature, raw body, 4xx/5xx), written root-cause note. 48h.</span></div>
+      <div class="tier"><b>$199</b><br>Integration Build<br><span class="sub">1 new provider → your app: verified handler, idempotency, retries, tests. 3–4 days.</span></div>
+      <div class="tier"><b>$299</b><br>Typed API Kit + Mock Server<br><span class="sub">JSON Schema + TypeScript types + mock endpoints + CI tests for up to 10 events.</span></div>
+    </div>
+    <p><a class="btn" style="display:inline-block;text-decoration:none" href="mailto:alborotv@gmail.com?subject=Webhook%20%2F%20API%20service%20request&body=Provider%3A%20%0AStack%3A%20%0AWhat%20is%20failing%3A%20%0APackage%20(%2499%20%2F%20%24199%20%2F%20%24299)%3A%20">Request a fix — alborotv@gmail.com</a></p>
+    <p class="sub">Pay via USDC (Ethereum / Base / any EVM) to <code class="w">0x9bf9be52795B16B15984Cb031bA26A8718a05737</code> after scope is confirmed by email. 50% upfront, 50% on delivery. More tools: <a href="https://playmaster72.gumroad.com/" target="_blank" rel="noopener">QuietStack shop on Gumroad</a>.</p>
+  </section>
+</main>
+<footer class="sub">QuietStack Labs · MIT · <a href="https://github.com/quietstack-labs/webhook-json-workbench">Source</a></footer>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
