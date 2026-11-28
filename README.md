@@ -23,3 +23,7 @@ npm test
 ```
 
 MIT © QuietStack Labs
+
+## Technical Walkthrough
+
+- [Verify GitHub, Stripe, Shopify, and Svix Webhook Signatures in 40 Lines of Zero-Dependency Web Crypto JS (Dev.to)](https://dev.to/quietstacklab/verify-github-stripe-shopify-and-svix-webhook-signatures-in-40-lines-of-zero-dependency-web-1g25)
