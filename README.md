@@ -9,7 +9,7 @@ Free, 100% client-side tool: **https://quietstack-labs.github.io/webhook-json-wo
 
 Secrets and payloads never leave your browser (WebCrypto HMAC-SHA256).
 
-> Building webhook → MCP automations? See the **[MCP Automation Starter Kit ($49)](https://playmaster72.gumroad.com/l/mcp-automation-starter)**. Converting CSV/JSON/XML/YAML offline? **[Data Swiss-Army Converter Pro ($9)](https://playmaster72.gumroad.com/l/fkpqe)**.
+> Building webhook → MCP automations? See the **[MCP Support & Quote Starter Kit ($49)](https://quietstacklabs.gumroad.com/l/mcp-support-quote-starter)**. Converting CSV/JSON/XML/YAML offline? **[Free data converter](https://quietstack-labs.github.io/data-swiss-army/)**.
 
 ## Done-for-you service
 
