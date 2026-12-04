@@ -97,10 +97,8 @@ test('svix / standard webhooks signature', async () => {
   assert.equal(await W.PROVIDERS.svix.verify({ secret: sec, body, timestamp: ts, id, header: 'v1,bogus v1,' + expected }), true);
 });
 
-test('index.html has service CTA, wallet and mailto', () => {
+test('index.html has no service offer or private contact', () => {
   const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /mailto:alborotv@gmail\.com/);
-  assert.match(html, /0x9bf9be52795B16B15984Cb031bA26A8718a05737/);
-  assert.match(html, /\$99/);
-  assert.match(html, /\$299/);
+  assert.doesNotMatch(html, /alborotv|done-for-you|0x9bf9be52/i);
+  assert.match(html, /mcp-support-quote-starter/);
 });
