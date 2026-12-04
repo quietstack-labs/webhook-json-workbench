@@ -11,11 +11,6 @@ Secrets and payloads never leave your browser (WebCrypto HMAC-SHA256).
 
 > Building webhook → MCP automations? See the **[MCP Support & Quote Starter Kit ($49)](https://quietstacklabs.gumroad.com/l/mcp-support-quote-starter)**. Converting CSV/JSON/XML/YAML offline? **[Free data converter](https://quietstack-labs.github.io/data-swiss-army/)**.
 
-## Done-for-you service
-
-Webhook fix sprint **$99** · integration build **$199** · typed API kit + mock server **$299**.
-Email **alborotv@gmail.com**. USDC (EVM): `0x9bf9be52795B16B15984Cb031bA26A8718a05737`.
-
 ## Dev
 
 ```
